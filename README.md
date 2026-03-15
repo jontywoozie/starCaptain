@@ -31,6 +31,17 @@ npm.cmd run dev
 
 前端默认运行在 `http://127.0.0.1:5173`。
 
+## 本地开发说明
+
+前端默认使用同域 `/api`，适合部署到 ECS 时交给 Nginx 统一转发。
+
+如果你在本地直接用 Vite 开发，可以临时指定后端地址：
+
+```powershell
+$env:VITE_API_BASE_URL="http://127.0.0.1:8000/api"
+npm.cmd run dev
+```
+
 ## 接口说明
 
 - `POST /api/login`
@@ -46,9 +57,28 @@ npm.cmd run dev
 - `ACCESS_TOKEN_EXPIRE_MINUTES`
 - `DEMO_USERNAME`
 - `DEMO_PASSWORD`
+- `ALLOWED_ORIGINS`
 
-## 下一步部署建议
+`ALLOWED_ORIGINS` 支持逗号分隔多个来源，例如：
 
-- 前端部署到 Vercel 或 Netlify
-- 后端部署到 Render 或 Railway
-- 前端中的 API 地址改成你部署后的后端域名
+```txt
+http://localhost:5173,http://你的服务器公网IP
+```
+
+## ECS 部署准备
+
+项目里已经提供了部署模板：
+
+- `deploy/orbital-access.service`：后端 systemd 服务
+- `deploy/nginx-orbital-access.conf`：Nginx 站点配置
+
+推荐的 ECS 部署结构：
+
+- Nginx 对外提供 `80/443`
+- 前端构建产物位于 `frontend/dist`
+- FastAPI 仅监听 `127.0.0.1:8000`
+- Nginx 将 `/api/*` 转发到 FastAPI
+
+## 下一步
+
+你接下来可以登录 CentOS 服务器，安装运行环境，然后 `git clone` 这个仓库开始部署。

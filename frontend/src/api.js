@@ -1,4 +1,4 @@
-const API_BASE_URL = "http://127.0.0.1:8000";
+﻿const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "/api";
 const TOKEN_STORAGE_KEY = "orbital-access-token:v1";
 
 export function getStoredToken() {
@@ -28,7 +28,7 @@ async function request(path, options = {}) {
     : null;
 
   if (!response.ok) {
-    const message = payload?.detail ?? "Request failed.";
+    const message = payload?.detail ?? "请求失败。";
     throw new Error(message);
   }
 
@@ -36,18 +36,17 @@ async function request(path, options = {}) {
 }
 
 export function login(credentials) {
-  return request("/api/login", {
+  return request("/login", {
     method: "POST",
     body: JSON.stringify(credentials),
   });
 }
 
 export function getProfile(token) {
-  return request("/api/profile", {
+  return request("/profile", {
     method: "GET",
     headers: {
       Authorization: `Bearer ${token}`,
     },
   });
 }
-
