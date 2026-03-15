@@ -65,20 +65,36 @@ npm.cmd run dev
 http://localhost:5173,http://你的服务器公网IP
 ```
 
-## ECS 部署准备
+## 传统 ECS 部署模板
 
-项目里已经提供了部署模板：
+项目里已经提供了传统部署模板：
 
 - `deploy/orbital-access.service`：后端 systemd 服务
 - `deploy/nginx-orbital-access.conf`：Nginx 站点配置
 
-推荐的 ECS 部署结构：
+## Docker 部署
 
-- Nginx 对外提供 `80/443`
-- 前端构建产物位于 `frontend/dist`
-- FastAPI 仅监听 `127.0.0.1:8000`
-- Nginx 将 `/api/*` 转发到 FastAPI
+如果你的 ECS 是较老的 CentOS 7，推荐直接使用 Docker 部署，避免宿主机 Python 和 Node 版本过旧的问题。
 
-## 下一步
+项目已经包含这些 Docker 文件：
 
-你接下来可以登录 CentOS 服务器，安装运行环境，然后 `git clone` 这个仓库开始部署。
+- `backend/Dockerfile`
+- `frontend/Dockerfile`
+- `frontend/deploy/nginx.conf`
+- `compose.yaml`
+
+### 服务器部署流程
+
+1. 安装 Docker 与 Docker Compose
+2. `git clone` 项目
+3. 按需修改 `compose.yaml` 中的环境变量
+4. 执行：
+
+```bash
+docker compose up -d --build
+```
+
+启动后：
+
+- 前端访问：`http://你的服务器公网IP`
+- 后端接口：`http://你的服务器公网IP/api/login`

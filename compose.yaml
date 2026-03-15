@@ -1,0 +1,22 @@
+﻿services:
+  backend:
+    build:
+      context: ./backend
+    container_name: orbital-backend
+    environment:
+      APP_SECRET_KEY: change-this-in-production
+      ACCESS_TOKEN_EXPIRE_MINUTES: "60"
+      DEMO_USERNAME: captain
+      DEMO_PASSWORD: starlight-9
+      ALLOWED_ORIGINS: http://39.102.81.105
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: orbital-frontend
+    depends_on:
+      - backend
+    ports:
+      - "80:80"
+    restart: unless-stopped
